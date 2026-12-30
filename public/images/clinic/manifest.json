@@ -1,0 +1,119 @@
+{
+  "source": "Яндекс Карты — карточка и галерея организации «Чеширский Кот» (id 25196381417, г. Липецк, ул. Фрунзе, 15)",
+  "verified_authentic": true,
+  "brand_assets": {
+    "logo_dark": "public/images/logo-brand.jpg",
+    "logo_light": "public/images/logo-light.jpg",
+    "favicon": "public/favicon.ico"
+  },
+  "images": [
+    {
+      "file": "hero-ultrasound.jpg",
+      "path": "images/clinic/hero-ultrasound.jpg",
+      "width": 1097,
+      "height": 1105,
+      "bytes": 201762,
+      "placement": "Главный экран (Hero)",
+      "caption": "УЗИ-диагностика собаки на приёме в кабинете клиники «Чеширский Кот»"
+    },
+    {
+      "file": "facade-frunze.jpg",
+      "path": "images/clinic/facade-frunze.jpg",
+      "width": 1280,
+      "height": 960,
+      "bytes": 298364,
+      "placement": "Фотолента клиники и блок контактов",
+      "caption": "Здание клиники «Чеширский Кот» на ул. Фрунзе, 15, вывеска и парковка у входа"
+    },
+    {
+      "file": "entrance.jpg",
+      "path": "images/clinic/entrance.jpg",
+      "width": 960,
+      "height": 720,
+      "bytes": 159267,
+      "placement": "Фотолента клиники",
+      "caption": "Вход в ветеринарную клинику на первом этаже (ул. Фрунзе, 15)"
+    },
+    {
+      "file": "doctor-snytnikov.jpg",
+      "path": "images/clinic/doctor-snytnikov.jpg",
+      "width": 944,
+      "height": 1280,
+      "bytes": 199883,
+      "placement": "Блок «Врачи» — Снытников А. А.",
+      "caption": "Снытников Алексей Анатольевич на приёме с кошкой в смотровом кабинете"
+    },
+    {
+      "file": "doctor-grebnev.jpg",
+      "path": "images/clinic/doctor-grebnev.jpg",
+      "width": 1205,
+      "height": 1025,
+      "bytes": 227889,
+      "placement": "Блок «Врачи» — Гребнев Д. Б.",
+      "caption": "Гребнев Дмитрий Борисович в клинике «Чеширский Кот»"
+    },
+    {
+      "file": "doctor-grebnev-cert.jpg",
+      "path": "images/clinic/doctor-grebnev-cert.jpg",
+      "width": 1280,
+      "height": 960,
+      "bytes": 208392,
+      "placement": "Фотолента клиники",
+      "caption": "Дмитрий Борисович Гребнев с сертификатом специалиста"
+    },
+    {
+      "file": "reception-pharmacy.jpg",
+      "path": "images/clinic/reception-pharmacy.jpg",
+      "width": 886,
+      "height": 1080,
+      "bytes": 186597,
+      "placement": "Блок «Ветаптека и корма»",
+      "caption": "Стойка администратора и выдача назначенных препаратов на ул. Фрунзе, 15"
+    },
+    {
+      "file": "treatment-room.jpg",
+      "path": "images/clinic/treatment-room.jpg",
+      "width": 960,
+      "height": 1280,
+      "bytes": 220213,
+      "placement": "Фотолента клиники / Диагностика",
+      "caption": "Процедурный кабинет: инфузионная терапия и мониторинг пациента"
+    },
+    {
+      "file": "patient-kittens.jpg",
+      "path": "images/clinic/patient-kittens.jpg",
+      "width": 960,
+      "height": 1280,
+      "bytes": 220666,
+      "placement": "Фотолента клиники",
+      "caption": "Осмотр котят в переноске на приёме у Алексея Анатольевича Снытникова"
+    },
+    {
+      "file": "patient-dog.jpg",
+      "path": "images/clinic/patient-dog.jpg",
+      "width": 950,
+      "height": 1280,
+      "bytes": 173470,
+      "placement": "Фотолента клиники",
+      "caption": "Пациент клиники на руках у специалиста в смотровом кабинете"
+    },
+    {
+      "file": "patients-entrance.jpg",
+      "path": "images/clinic/patients-entrance.jpg",
+      "width": 939,
+      "height": 1280,
+      "bytes": 287602,
+      "placement": "Фотолента клиники",
+      "caption": "Владельцы с собакой у входа в клинику под вывеской «Чеширский Кот»"
+    },
+    {
+      "file": "patient-puppies.jpg",
+      "path": "images/clinic/patient-puppies.jpg",
+      "width": 828,
+      "height": 905,
+      "bytes": 131060,
+      "placement": "Блок отзывов / Фотолента",
+      "caption": "Щенки чихуахуа — пациенты из отзыва на Яндекс Картах"
+    }
+  ]
+}
