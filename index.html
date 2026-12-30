@@ -1,0 +1,1768 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ветеринарная клиника «Чеширский Кот» — Липецк, ул. Фрунзе, 15</title>
+    <meta
+      name="description"
+      content="Ветеринарная клиника «Чеширский Кот» в Липецке на ул. Фрунзе, 15. Терапия, своя лаборатория, УЗИ, рентген, хирургия, стоматология, лечение грызунов и птиц, ветаптека. Ежедневно 09:00–21:00. Тел.: +7 (915) 851-90-00."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ветеринарная клиника «Чеширский Кот» — Липецк" />
+    <meta
+      property="og:description"
+      content="Спокойный приём без спешки и лишних назначений. Кошки, собаки, грызуны и птицы. ул. Фрунзе, 15, ежедневно с 09:00 до 21:00."
+    />
+    <meta property="og:image" content="./images/logo-brand.jpg" />
+
+    <!-- Site icons: ultra-crisp Cheshire Cat mark extracted from the clinic's official emblem -->
+    <link rel="icon" href="./favicon.ico?v=3" sizes="any" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png?v=3" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=3" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3" />
+
+    <!-- Full Cyrillic Google Fonts: Literata (editorial serif) + Golos Text (humanist grotesque) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/main-9d1LF4Z7.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/supabase-CWpRC2FS.js">
+    <link rel="stylesheet" crossorigin href="./assets/supabase-DR1hCgq2.css">
+  </head>
+
+  <body class="bg-paper text-ink antialiased pb-20 md:pb-0">
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-paper/95 rule-b">
+      <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <div class="flex h-[76px] items-center justify-between gap-4">
+          <!-- Brand mark: crisp Cheshire Cat icon extracted from the clinic's official logo -->
+          <a href="#" class="flex items-center gap-3.5 group shrink-0">
+            <img
+              src="./images/cat-icon.png"
+              alt="Эмблема ветеринарной клиники Чеширский Кот"
+              width="52"
+              height="52"
+              class="h-[46px] w-[46px] sm:h-[52px] sm:w-[52px] rounded-[6px] object-cover border border-ink/15 shadow-[0_1px_2px_rgba(17,26,68,0.08)]"
+            />
+            <div class="leading-tight">
+              <div class="font-editorial text-[20px] font-medium text-ink tracking-[-0.015em]">
+                Чеширский Кот
+              </div>
+              <div class="text-[12.5px] text-ink-muted">
+                Ветклиника · Фрунзе, 15
+              </div>
+            </div>
+          </a>
+
+          <!-- Navigation -->
+          <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-7 text-[14px] text-ink-muted">
+            <a href="#services" class="hover:text-ink transition-colors duration-200">Услуги</a>
+            <a href="#doctors" class="hover:text-ink transition-colors duration-200">Врачи</a>
+            <a href="#clinic-photos" class="hover:text-ink transition-colors duration-200">Клиника</a>
+            <a href="#pharmacy" class="hover:text-ink transition-colors duration-200">Ветаптека</a>
+            <a href="#reviews" class="hover:text-ink transition-colors duration-200">Отзывы</a>
+            <a href="#contacts" class="hover:text-ink transition-colors duration-200">Как добраться</a>
+          </nav>
+
+          <!-- Right utility block -->
+          <div class="flex items-center gap-4">
+            <div class="hidden sm:flex flex-col items-end leading-tight">
+              <a
+                href="tel:+79158519000"
+                class="text-[15px] font-medium text-ink hover:text-terracotta transition-colors duration-200 tabular-nums"
+              >
+                +7 (915) 851-90-00
+              </a>
+              <span data-clinic-status class="inline-flex items-center gap-1.5 text-[12px] text-ink-muted tabular-nums">
+                <span data-status-dot class="h-1.5 w-1.5 rounded-full bg-[#2E7D52]"></span>
+                <span data-status-text>Сегодня до 21:00</span>
+              </span>
+            </div>
+
+            <button
+              type="button"
+              data-open-booking
+              class="hidden md:inline-flex items-center justify-center rounded-[5px] bg-terracotta px-4 py-2.5 text-[14px] font-medium text-paper hover:bg-terracotta-dark transition-colors duration-200 cursor-pointer"
+            >
+              Записаться
+            </button>
+
+            <!-- Mobile menu button -->
+            <button
+              type="button"
+              id="mobile-menu-toggle"
+              aria-label="Открыть меню"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+              class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-[5px] rule-all text-ink hover:bg-linen transition-colors duration-200 cursor-pointer"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" hidden class="lg:hidden rule-t bg-paper px-4 py-5 sm:px-6">
+        <div class="flex flex-col gap-3 text-[16px] text-ink">
+          <a href="#services" class="py-1.5 rule-b">Услуги и диагностика</a>
+          <a href="#doctors" class="py-1.5 rule-b">Врачи и подход</a>
+          <a href="#clinic-photos" class="py-1.5 rule-b">Фотографии клиники</a>
+          <a href="#pharmacy" class="py-1.5 rule-b">Ветаптека и корма</a>
+          <a href="#reviews" class="py-1.5 rule-b">Отзывы владельцев</a>
+          <a href="#contacts" class="py-1.5">Контакты и карта</a>
+        </div>
+        <div class="mt-4 pt-4 rule-t flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <a href="tel:+79158519000" class="block text-[17px] font-medium text-ink tabular-nums">+7 (915) 851-90-00</a>
+            <span class="text-[13px] text-ink-muted tabular-nums">Ежедневно, 09:00 – 21:00 · ул. Фрунзе, 15</span>
+          </div>
+          <button
+            type="button"
+            data-open-booking
+            class="rounded-[5px] bg-terracotta px-4 py-2.5 text-[14px] font-medium text-paper cursor-pointer"
+          >
+            Записаться на приём
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ==================== SECTION 1: ASYMMETRIC EDITORIAL HERO ==================== -->
+      <section class="pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <!-- Left column: Editorial statement -->
+            <div class="lg:col-span-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 text-[12px] uppercase tracking-[0.12em] text-ink-muted font-medium">
+                  <span class="h-[1px] w-7 bg-terracotta"></span>
+                  <span>Липецк · 1 этаж · ежедневно 09:00 – 21:00</span>
+                </div>
+
+                <h1 class="mt-5 font-editorial text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.1] font-medium text-ink">
+                  Ветеринарная клиника «Чеширский Кот». Спокойный приём без спешки и&nbsp;лишних назначений
+                </h1>
+
+                <p class="mt-6 max-w-[560px] text-[16px] sm:text-[17px] leading-[1.6] text-ink-muted">
+                  Принимаем кошек и собак, а также кроликов, морских свинок, крыс, хорьков и птиц.
+                  Собственная лаборатория, УЗИ, рентген, операционная и ветаптека находятся в одном
+                  помещении — обследование и лечение проходят в один визит.
+                </p>
+
+                <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <button
+                    type="button"
+                    data-open-booking
+                    class="inline-flex items-center justify-center rounded-[5px] bg-terracotta px-6 py-3.5 text-[15px] font-medium text-paper hover:bg-terracotta-dark transition-colors duration-200 cursor-pointer"
+                  >
+                    Записаться на приём
+                  </button>
+                  <a
+                    href="tel:+79158519000"
+                    class="inline-flex items-center justify-center gap-2 rounded-[5px] rule-all bg-surface px-5 py-3.5 text-[15px] font-medium text-ink hover:bg-linen transition-colors duration-200 tabular-nums"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span>+7 (915) 851-90-00</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Grounded Fact Strip -->
+              <div class="mt-10 lg:mt-14 pt-6 rule-t grid grid-cols-2 sm:grid-cols-3 gap-y-5 gap-x-6">
+                <div>
+                  <div class="font-editorial text-[26px] font-medium text-ink leading-none tabular-nums">4.9</div>
+                  <div class="mt-1.5 text-[13px] leading-snug text-ink-muted tabular-nums">
+                    на Яндекс Картах · 332 оценки и 156 отзывов
+                  </div>
+                </div>
+                <div class="sm:border-l sm:border-ink/13 sm:pl-6">
+                  <div class="font-editorial text-[22px] sm:text-[24px] font-medium text-ink leading-none tabular-nums">09:00 – 21:00</div>
+                  <div class="mt-1.5 text-[13px] leading-snug text-ink-muted">
+                    Ежедневно, без выходных, по записи и экстренно
+                  </div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 sm:border-l sm:border-ink/13 sm:pl-6">
+                  <div class="font-editorial text-[20px] sm:text-[21px] font-medium text-ink leading-tight">
+                    Хорошее место 2026
+                  </div>
+                  <div class="mt-1.5 text-[13px] leading-snug text-ink-muted">
+                    Ежегодная отметка Яндекса по оценкам владельцев
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right column: Authentic clinic photo with editorial caption -->
+            <div class="lg:col-span-5">
+              <figure class="photo-frame">
+                <div class="overflow-hidden rounded-[6px] rule-all bg-linen aspect-[4/4.1]">
+                  <img
+                    src="./images/clinic/hero-ultrasound.jpg"
+                    alt="УЗИ-диагностика собаки на приёме в ветеринарной клинике Чеширский Кот в Липецке"
+                    width="1097"
+                    height="1105"
+                    class="clinic-photo h-full w-full object-cover object-center"
+                  />
+                </div>
+                <figcaption class="mt-3 flex items-start justify-between gap-4 text-[13px] leading-relaxed text-ink-muted">
+                  <span>
+                    Кабинет УЗИ-диагностики. Крупных собак обследуем спокойно, без лишнего стресса и спешки.
+                  </span>
+                  <span class="shrink-0 text-[11px] uppercase tracking-[0.08em] text-ink/50 tabular-nums">
+                    Фото клиники
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 2: SERVICES INTERACTIVE DIRECTORY ==================== -->
+      <section id="services" class="py-14 sm:py-20 rule-t bg-surface">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+            <!-- Left sticky editorial intro -->
+            <div class="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
+              <div class="text-[12px] uppercase tracking-[0.12em] text-ink-muted font-medium">
+                Направления приёма
+              </div>
+              <h2 class="mt-3 font-editorial text-[30px] sm:text-[36px] leading-[1.15] font-medium text-ink">
+                С чем к нам приходят
+              </h2>
+              <p class="mt-4 text-[15px] leading-[1.6] text-ink-muted">
+                Сдаём кровь, делаем УЗИ и рентген в одном визите — не нужно возить больное животное
+                по разным концам Липецка, чтобы собрать картину диагноза.
+              </p>
+
+              <!-- Highlighted differentiator: Exotic / Rodents / Birds -->
+              <div class="mt-7 rounded-[6px] bg-linen p-5 rule-all">
+                <div class="text-[12px] uppercase tracking-[0.1em] text-terracotta font-semibold">
+                  Редкая специализация в городе
+                </div>
+                <p class="mt-2 text-[14px] leading-[1.55] text-ink">
+                  Принимаем <strong>кроликов, морских свинок, декоративных крыс, хорьков и птиц</strong> —
+                  осмотр, вакцинация кроликов, диагностика и хирургия грызунов.
+                </p>
+                <a
+                  href="#services-directory"
+                  data-jump-service="exotic"
+                  class="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink underline underline-offset-4 hover:text-terracotta transition-colors duration-200"
+                >
+                  Посмотреть приём грызунов, птиц и специалистов
+                </a>
+              </div>
+            </div>
+
+            <!-- Right tabbed hairline rubricator with clickable prices -->
+            <div id="services-directory" class="lg:col-span-8">
+              <!-- Architectural underline tabs -->
+              <div
+                role="tablist"
+                aria-label="Категории ветеринарных услуг"
+                class="flex flex-wrap gap-x-5 lg:gap-x-6 gap-y-2 rule-b"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-service-tab="therapy"
+                  class="tab-btn pb-3 text-[14.5px] font-medium text-ink border-b-2 border-terracotta transition-colors duration-200 cursor-pointer whitespace-nowrap"
+                >
+                  Терапия и прививки
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-service-tab="diagnostics"
+                  class="tab-btn pb-3 text-[14.5px] font-medium text-ink-muted border-b-2 border-transparent hover:text-ink transition-colors duration-200 cursor-pointer whitespace-nowrap"
+                >
+                  Диагностика и УЗИ
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-service-tab="surgery"
+                  class="tab-btn pb-3 text-[14.5px] font-medium text-ink-muted border-b-2 border-transparent hover:text-ink transition-colors duration-200 cursor-pointer whitespace-nowrap"
+                >
+                  Хирургия и стоматология
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-service-tab="exotic"
+                  class="tab-btn pb-3 text-[14.5px] font-medium text-ink-muted border-b-2 border-transparent hover:text-ink transition-colors duration-200 cursor-pointer whitespace-nowrap"
+                >
+                  Грызуны, птицы и специалисты
+                </button>
+              </div>
+
+              <!-- Panel 1: Therapy -->
+              <div data-service-panel="therapy" class="pt-1">
+                <div class="divide-y divide-ink/13">
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      Терапевтический осмотр
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Первичный приём, сбор анамнеза, пальпация, постановка предварительного диагноза
+                      и письменный план лечения.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-reason="Первичный терапевтический осмотр (от 800 ₽)"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[15px] text-ink tabular-nums">от 800 ₽</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Записаться →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      Вакцинация кошек, собак и кроликов
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Обязательный осмотр и термометрия перед прививкой, оформление ветпаспорта и
+                      графика ревакцинации.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-reason="Вакцинация питомца (от 2 110 ₽)"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[15px] text-ink tabular-nums">от 2 110 ₽</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Записаться →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      Чипирование и обработка от паразитов
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Установка микрочипа с занесением в базу, подбор и введение препаратов от клещей,
+                      блох и гельминтов по весу.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-reason="Чипирование или обработка от паразитов"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[14px] text-ink">по весу</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Записаться →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      Дерматология и диетология
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Лечение аллергий, отитов, кожных воспалений; подбор лечебного рациона при
+                      заболеваниях ЖКТ, печени и почек.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-reason="Приём дерматолога / диетолога (от 800 ₽)"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[15px] text-ink tabular-nums">от 800 ₽</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Записаться →</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 2: Diagnostics -->
+              <div data-service-panel="diagnostics" hidden class="pt-1">
+                <div class="divide-y divide-ink/13">
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      Собственная лаборатория
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Общий и биохимический анализ крови, анализы мочи и кала. Врач лично звонит и
+                      расшифровывает результаты.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-reason="Лабораторные анализы крови / мочи / кала (от 800 ₽)"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[15px] text-ink tabular-nums">от 800 ₽</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Записаться →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      УЗИ брюшной полости
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Обследование органов ЖКТ, мочевыделительной и репродуктивной систем с выдачей
+                      подробного протокола на руки.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-reason="УЗИ брюшной полости (от 1 300 ₽)"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[15px] text-ink tabular-nums">от 1 300 ₽</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Записаться →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      Кардиолог + ЭхоКГ и тонометрия
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Комплексный приём кардиолога, УЗИ сердца (эхокардиография) и измерение давления,
+                      в том числе перед наркозом.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-reason="Осмотр кардиолога с ЭхоКГ и тонометрией (5 000 ₽)"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[15px] text-ink tabular-nums">5 000 ₽</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Записаться →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      Рентгенография и эндоскопия
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Рентген при травмах, подозрении на инородное тело, болезнях лёгких и суставов;
+                      малоинвазивная эндоскопия.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-reason="Рентгенография / эндоскопия (рентген от 1 100 ₽)"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[15px] text-ink tabular-nums">от 1 100 ₽</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Записаться →</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 3: Surgery -->
+              <div data-service-panel="surgery" hidden class="pt-1">
+                <div class="divide-y divide-ink/13">
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      Кастрация животных
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Плановая кастрация кота или кобеля с предоперационным осмотром и контролем
+                      выхода из наркоза.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-reason="Кастрация питомца (от 3 500 ₽)"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[15px] text-ink tabular-nums">от 3 500 ₽</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Записаться →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      Стерилизация и абдоминальная хирургия
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Классическая и эндоскопическая стерилизация, кесарево сечение, челюстно-лицевые
+                      и экстренные операции.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-reason="Стерилизация или хирургическая операция (расчёт по весу)"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[14px] text-ink">по весу и сложности</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Уточнить →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      Анестезиология, реанимация и кислород
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Оценка рисков наркоза у возрастных животных, капельницы, кислородотерапия и
+                      послеоперационный контроль.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-reason="Инфузионная терапия / реанимация / кислородотерапия"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[14px] text-ink">по показаниям</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Записаться →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      Ветеринарная стоматология
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Снятие зубного камня, санация ротовой полости и аккуратное удаление разрушенных
+                      или молочных зубов.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-reason="Ветеринарная стоматология (чистка / удаление зубов)"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[14px] text-ink">по сложности</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Записаться →</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 4: Rodents, Birds & Specialists -->
+              <div data-service-panel="exotic" hidden class="pt-1">
+                <div class="divide-y divide-ink/13">
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      Грызуны, кролики, хорьки и птицы
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Приём кроликов, морских свинок, декоративных крыс, хорьков и птиц: диагностика,
+                      лечение, хирургия и вакцинация кроликов.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-pet="Грызун или птица"
+                        data-preselect-doctor="Гребнев Дмитрий Борисович"
+                        data-preselect-reason="Приём грызуна / кролика / птицы (от 800 ₽)"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[15px] text-ink tabular-nums">от 800 ₽</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Записаться →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      Травматолог, ортопед и невролог
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Осмотр при травмах, хромоте, болезнях позвоночника и суставов, послеоперационная
+                      реабилитация.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-reason="Осмотр травматолога / ортопеда / невролога (от 800 ₽)"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[15px] text-ink tabular-nums">от 800 ₽</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Записаться →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                    <div class="sm:col-span-4 font-medium text-[15.5px] text-ink leading-snug">
+                      Офтальмология, эндокринология, онкология и акушерство
+                    </div>
+                    <div class="sm:col-span-5 text-[14px] leading-[1.6] text-ink-muted">
+                      Операции на веках и слёзной железе, ведение диабета и гормональных нарушений,
+                      онкохирургия и родовспоможение.
+                    </div>
+                    <div class="sm:col-span-3 sm:text-right">
+                      <button
+                        type="button"
+                        data-open-booking
+                        data-preselect-reason="Консультация профильного специалиста (от 800 ₽)"
+                        class="group inline-flex sm:flex-col sm:items-end items-center justify-between gap-2 sm:gap-0.5 w-full sm:w-auto rounded-[5px] rule-all bg-paper/65 hover:bg-linen hover:border-terracotta/50 px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="font-medium text-[15px] text-ink tabular-nums">от 800 ₽</span>
+                        <span class="text-[12px] font-medium text-terracotta group-hover:text-terracotta-dark">Записаться →</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transparent pricing & booking footer strip -->
+              <div class="mt-6 pt-5 rule-t flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p class="text-[13.5px] text-ink-muted tabular-nums">
+                  Нажмите на цену нужной услуги, чтобы сразу записаться. Точную стоимость манипуляций врач называет до начала процедур.
+                </p>
+                <button
+                  type="button"
+                  data-open-booking
+                  class="shrink-0 self-start sm:self-auto text-[14px] font-medium text-terracotta hover:text-terracotta-dark underline underline-offset-4 cursor-pointer"
+                >
+                  Уточнить цену по телефону или в заявке
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: DOCTORS & CLINICAL PRINCIPLES ==================== -->
+      <section id="doctors" class="py-16 sm:py-22 rule-t bg-paper">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="max-w-[680px]">
+            <div class="text-[12px] uppercase tracking-[0.12em] text-ink-muted font-medium">
+              Врачи и подход
+            </div>
+            <h2 class="mt-3 font-editorial text-[30px] sm:text-[38px] leading-[1.15] font-medium text-ink">
+              Лечат знакомые врачи, которые помнят историю вашего животного
+            </h2>
+          </div>
+
+          <!-- Two lead doctors: Real portraits + factual profiles -->
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 reveal">
+            <!-- Doctor 1: Snytnikov -->
+            <article class="grid grid-cols-1 sm:grid-cols-12 gap-5 bg-surface p-5 sm:p-6 rounded-[6px] rule-all">
+              <div class="sm:col-span-5 overflow-hidden rounded-[4px] bg-linen aspect-[3/4] sm:aspect-auto sm:h-full min-h-[260px]">
+                <img
+                  src="./images/clinic/doctor-snytnikov.jpg"
+                  alt="Снытников Алексей Анатольевич — ветеринарный врач клиники Чеширский Кот"
+                  width="944"
+                  height="1280"
+                  loading="lazy"
+                  class="clinic-photo h-full w-full object-cover object-[50%_15%]"
+                />
+              </div>
+              <div class="sm:col-span-7 flex flex-col justify-between">
+                <div>
+                  <div class="text-[12px] uppercase tracking-[0.09em] text-terracotta font-medium">
+                    Ведущий врач · Терапия и хирургия
+                  </div>
+                  <h3 class="mt-2 font-editorial text-[23px] leading-[1.2] font-medium text-ink">
+                    Снытников Алексей Анатольевич
+                  </h3>
+                  <p class="mt-3 text-[14.5px] leading-[1.6] text-ink-muted">
+                    Ведёт терапевтический приём, диагностику, плановую и экстренную хирургию.
+                    В отзывах владельцы чаще всего отмечают спокойный разбор ситуации и честность:
+                    если питомец здоров, врач так и скажет и не станет назначать лишние анализы.
+                  </p>
+                </div>
+                <div class="mt-5 pt-4 rule-t flex flex-col gap-3">
+                  <div class="text-[13px] text-ink-muted">
+                    Направления: терапия, абдоминальная и офтальмохирургия, УЗИ-диагностика, стоматология.
+                  </div>
+                  <button
+                    type="button"
+                    data-open-booking
+                    data-preselect-doctor="Снытников Алексей Анатольевич"
+                    class="self-start inline-flex items-center gap-1.5 text-[13.5px] font-medium text-terracotta hover:text-terracotta-dark underline underline-offset-4 cursor-pointer"
+                  >
+                    <span>Записаться к Алексею Анатольевичу</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Doctor 2: Grebnev -->
+            <article class="grid grid-cols-1 sm:grid-cols-12 gap-5 bg-surface p-5 sm:p-6 rounded-[6px] rule-all">
+              <div class="sm:col-span-5 overflow-hidden rounded-[4px] bg-linen aspect-[3/4] sm:aspect-auto sm:h-full min-h-[260px]">
+                <img
+                  src="./images/clinic/doctor-grebnev.jpg"
+                  alt="Гребнев Дмитрий Борисович — ветеринарный врач клиники Чеширский Кот"
+                  width="1205"
+                  height="1025"
+                  loading="lazy"
+                  class="clinic-photo h-full w-full object-cover object-[58%_16%]"
+                />
+              </div>
+              <div class="sm:col-span-7 flex flex-col justify-between">
+                <div>
+                  <div class="text-[12px] uppercase tracking-[0.09em] text-terracotta font-medium">
+                    Ведущий врач · Хирургия, терапия, грызуны
+                  </div>
+                  <h3 class="mt-2 font-editorial text-[23px] leading-[1.2] font-medium text-ink">
+                    Гребнев Дмитрий Борисович
+                  </h3>
+                  <p class="mt-3 text-[14.5px] leading-[1.6] text-ink-muted">
+                    Ведёт сложные хирургические, неврологические и терапевтические случаи, принимает
+                    возрастных пациентов, а также крыс, кроликов, морских свинок и других редких
+                    видов. Прямо объясняет риски и реальные прогнозы до начала лечения.
+                  </p>
+                </div>
+                <div class="mt-5 pt-4 rule-t flex flex-col gap-3">
+                  <div class="text-[13px] text-ink-muted">
+                    Направления: сложная хирургия, неврология, грызуны и экзоты, реанимация.
+                  </div>
+                  <button
+                    type="button"
+                    data-open-booking
+                    data-preselect-doctor="Гребнев Дмитрий Борисович"
+                    class="self-start inline-flex items-center gap-1.5 text-[13.5px] font-medium text-terracotta hover:text-terracotta-dark underline underline-offset-4 cursor-pointer"
+                  >
+                    <span>Записаться к Дмитрию Борисовичу</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Editorial Numbered Principles (01 / 02 / 03) -->
+          <div class="mt-14 pt-10 rule-t grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 reveal">
+            <div>
+              <div class="font-editorial text-[15px] text-terracotta font-medium tabular-nums">01</div>
+              <h3 class="mt-2 text-[18px] font-medium text-ink">Прямой разговор о рисках</h3>
+              <p class="mt-2.5 text-[14.5px] leading-[1.6] text-ink-muted">
+                До начала процедур объясняем диагноз, варианты действий, анестезиологические риски и
+                стоимость. Решение всегда остаётся за владельцем — без давления и навязывания.
+              </p>
+            </div>
+            <div class="md:border-l md:border-ink/13 md:pl-8 lg:pl-10">
+              <div class="font-editorial text-[15px] text-terracotta font-medium tabular-nums">02</div>
+              <h3 class="mt-2 text-[18px] font-medium text-ink">Своя диагностика на месте</h3>
+              <p class="mt-2.5 text-[14.5px] leading-[1.6] text-ink-muted">
+                Анализы крови, мочи и кала, УЗИ, ЭхоКГ и рентген выполняются в самой клинике.
+                По готовности анализов врач перезванивает и подробно расшифровывает каждый показатель.
+              </p>
+            </div>
+            <div class="md:border-l md:border-ink/13 md:pl-8 lg:pl-10">
+              <div class="font-editorial text-[15px] text-terracotta font-medium tabular-nums">03</div>
+              <h3 class="mt-2 text-[18px] font-medium text-ink">Принимаем всех питомцев</h3>
+              <p class="mt-2.5 text-[14.5px] leading-[1.6] text-ink-muted">
+                От котят и крупных собак до кроликов, морских свинок, крыс, хорьков и птиц.
+                Если животное редкое, вам не придётся обзванивать полгорода в поисках приёма.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 4: ASYMMETRIC PHOTO JOURNAL ==================== -->
+      <section id="clinic-photos" class="py-16 sm:py-22 rule-t bg-linen/55">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="max-w-[620px]">
+              <div class="text-[12px] uppercase tracking-[0.12em] text-ink-muted font-medium">
+                Реальные фотографии без ретуши
+              </div>
+              <h2 class="mt-3 font-editorial text-[30px] sm:text-[38px] leading-[1.15] font-medium text-ink">
+                Внутри клиники
+              </h2>
+            </div>
+            <p class="max-w-[380px] text-[14.5px] leading-[1.55] text-ink-muted">
+              Показываем помещения, вход и рабочий процесс такими, какие они есть — чтобы вы заранее
+              понимали, куда привезёте питомца. Нажмите на любой кадр, чтобы рассмотреть крупнее.
+            </p>
+          </div>
+
+          <!-- Asymmetric Editorial Magazine Grid (Row 1: 7 + 5) -->
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-12 gap-6 reveal">
+            <figure class="md:col-span-7 photo-frame">
+              <button
+                type="button"
+                data-lightbox-src="./images/clinic/facade-frunze.jpg"
+                data-lightbox-caption="Фасад здания на ул. Фрунзе, 15. Вывеска «Ветклиника Чеширский Кот» и парковка прямо перед входом."
+                class="block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded-[6px]"
+              >
+                <div class="overflow-hidden rounded-[6px] rule-all bg-surface aspect-[16/10]">
+                  <img
+                    src="./images/clinic/facade-frunze.jpg"
+                    alt="Фасад ветеринарной клиники Чеширский Кот на улице Фрунзе, 15 в Липецке"
+                    width="1280"
+                    height="960"
+                    loading="lazy"
+                    class="clinic-photo h-full w-full object-cover object-center"
+                  />
+                </div>
+              </button>
+              <figcaption class="mt-2.5 text-[13px] text-ink-muted">
+                Здание клиники — отдельный вход на первом этаже и парковка у крыльца
+              </figcaption>
+            </figure>
+
+            <figure class="md:col-span-5 photo-frame">
+              <button
+                type="button"
+                data-lightbox-src="./images/clinic/treatment-room.jpg"
+                data-lightbox-caption="Процедурный кабинет: смотровой стол, инфузионная терапия (капельницы) и оборудование мониторинга."
+                class="block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded-[6px]"
+              >
+                <div class="overflow-hidden rounded-[6px] rule-all bg-surface aspect-[4/3.6] md:aspect-[4/3.55]">
+                  <img
+                    src="./images/clinic/treatment-room.jpg"
+                    alt="Процедурный кабинет клиники Чеширский Кот — капельница и мониторинг пациента"
+                    width="960"
+                    height="1280"
+                    loading="lazy"
+                    class="clinic-photo h-full w-full object-cover object-[50%_58%]"
+                  />
+                </div>
+              </button>
+              <figcaption class="mt-2.5 text-[13px] text-ink-muted">
+                Процедурный кабинет: инфузионная терапия и наблюдение во время капельницы
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Row 2: 4 + 4 + 4 varied subjects -->
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 reveal">
+            <figure class="lg:col-span-4 photo-frame">
+              <button
+                type="button"
+                data-lightbox-src="./images/clinic/patient-kittens.jpg"
+                data-lightbox-caption="Осмотр котят в мягкой переноске на приёме у Алексея Анатольевича Снытникова."
+                class="block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded-[6px]"
+              >
+                <div class="overflow-hidden rounded-[6px] rule-all bg-surface aspect-[4/4.2]">
+                  <img
+                    src="./images/clinic/patient-kittens.jpg"
+                    alt="Осмотр котят на приёме в клинике Чеширский Кот"
+                    width="960"
+                    height="1280"
+                    loading="lazy"
+                    class="clinic-photo h-full w-full object-cover object-[50%_22%]"
+                  />
+                </div>
+              </button>
+              <figcaption class="mt-2.5 text-[13px] text-ink-muted">
+                Осмотр котят прямо в домашней переноске — так малышам спокойнее
+              </figcaption>
+            </figure>
+
+            <figure class="lg:col-span-4 photo-frame">
+              <button
+                type="button"
+                data-lightbox-src="./images/clinic/patient-dog.jpg"
+                data-lightbox-caption="Пациент клиники на руках у сотрудника после процедур в смотровом кабинете."
+                class="block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded-[6px]"
+              >
+                <div class="overflow-hidden rounded-[6px] rule-all bg-surface aspect-[4/4.2]">
+                  <img
+                    src="./images/clinic/patient-dog.jpg"
+                    alt="Собака-пациент на приёме в ветеринарной клинике Чеширский Кот"
+                    width="950"
+                    height="1280"
+                    loading="lazy"
+                    class="clinic-photo h-full w-full object-cover object-[50%_18%]"
+                  />
+                </div>
+              </button>
+              <figcaption class="mt-2.5 text-[13px] text-ink-muted">
+                Пациенты после приёма в смотровом кабинете
+              </figcaption>
+            </figure>
+
+            <figure class="sm:col-span-2 lg:col-span-4 photo-frame flex flex-col justify-between gap-6">
+              <div>
+                <button
+                  type="button"
+                  data-lightbox-src="./images/clinic/entrance.jpg"
+                  data-lightbox-caption="Вход в клинику на ул. Фрунзе, 15 (1 этаж) — доступная среда для колясок и переносок."
+                  class="block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded-[6px]"
+                >
+                  <div class="overflow-hidden rounded-[6px] rule-all bg-surface aspect-[16/10]">
+                    <img
+                      src="./images/clinic/entrance.jpg"
+                      alt="Вход в клинику Чеширский Кот на первом этаже"
+                      width="960"
+                      height="720"
+                      loading="lazy"
+                      class="clinic-photo h-full w-full object-cover object-center"
+                    />
+                  </div>
+                </button>
+                <figcaption class="mt-2 text-[13px] text-ink-muted">
+                  Вход на первом этаже — удобно с переноской и на коляске
+                </figcaption>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <button
+                  type="button"
+                  data-lightbox-src="./images/clinic/patients-entrance.jpg"
+                  data-lightbox-caption="Владельцы с собакой у входа в клинику под вывеской «Чеширский Кот»."
+                  class="block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded-[6px]"
+                >
+                  <div class="overflow-hidden rounded-[6px] rule-all bg-surface aspect-[4/3.6]">
+                    <img
+                      src="./images/clinic/patients-entrance.jpg"
+                      alt="Владельцы с собакой у входа в клинику Чеширский Кот"
+                      width="939"
+                      height="1280"
+                      loading="lazy"
+                      class="clinic-photo h-full w-full object-cover object-[50%_22%]"
+                    />
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  data-lightbox-src="./images/clinic/doctor-grebnev-cert.jpg"
+                  data-lightbox-caption="Дмитрий Борисович Гребнев с сертификатом повышения квалификации."
+                  class="block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded-[6px]"
+                >
+                  <div class="overflow-hidden rounded-[6px] rule-all bg-surface aspect-[4/3.6]">
+                    <img
+                      src="./images/clinic/doctor-grebnev-cert.jpg"
+                      alt="Врач Гребнев Дмитрий Борисович с сертификатом клиники Чеширский Кот"
+                      width="1280"
+                      height="960"
+                      loading="lazy"
+                      class="clinic-photo h-full w-full object-cover object-[50%_18%]"
+                    />
+                  </div>
+                </button>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 5: VET PHARMACY & DIETS (CONTRAST COBALT-NAVY BAND) ==================== -->
+      <section id="pharmacy" class="py-16 sm:py-22 bg-ink-deep text-paper">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-7">
+              <div class="flex items-center gap-3 text-[12px] uppercase tracking-[0.12em] text-paper/70 font-medium">
+                <span class="h-[1px] w-7 bg-terracotta"></span>
+                <span>Ветаптека и зоомагазин внутри клиники</span>
+              </div>
+
+              <h2 class="mt-4 font-editorial text-[30px] sm:text-[38px] leading-[1.15] font-medium text-paper">
+                Назначенные препараты и лечебные корма — сразу на&nbsp;стойке после приёма
+              </h2>
+
+              <p class="mt-5 max-w-[580px] text-[15.5px] leading-[1.65] text-paper/80">
+                Не приходится ездить по городу в поисках нужной дозировки или диеты после операции.
+                В клинике работает собственная ветаптека: лекарства по рецепту врача, средства от
+                паразитов, послеоперационные попоны и воротники, повседневные и ветеринарные рационы.
+              </p>
+
+              <!-- Brands strip — clean architectural dividers, no plastic pills -->
+              <div class="mt-8 pt-6 border-t border-paper/18">
+                <div class="text-[12px] uppercase tracking-[0.1em] text-paper/60">
+                  Лечебные и повседневные рационы в наличии
+                </div>
+                <div class="mt-3 flex flex-wrap items-baseline gap-x-8 gap-y-2 font-editorial text-[22px] sm:text-[24px] text-paper">
+                  <span>Purina Pro Plan</span>
+                  <span class="text-paper/30" aria-hidden="true">/</span>
+                  <span>Best Dinner</span>
+                  <span class="text-paper/30" aria-hidden="true">/</span>
+                  <span>Ajo</span>
+                </div>
+                <p class="mt-2.5 text-[13.5px] text-paper/70">
+                  Администратор поможет подобрать фасовку, объяснит схему приёма препаратов и уточнит остатки по телефону.
+                </p>
+              </div>
+
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href="tel:+79158519000"
+                  class="inline-flex items-center justify-center rounded-[5px] bg-terracotta px-5 py-3 text-[14.5px] font-medium text-paper hover:bg-terracotta-dark transition-colors duration-200 tabular-nums"
+                >
+                  Уточнить наличие · +7 (915) 851-90-00
+                </a>
+                <span class="text-[13.5px] text-paper/65 tabular-nums">
+                  Открыта ежедневно 09:00 – 21:00
+                </span>
+              </div>
+            </div>
+
+            <!-- Real photo of the clinic's cobalt brand wall & reception counter -->
+            <div class="lg:col-span-5">
+              <figure class="photo-frame">
+                <div class="overflow-hidden rounded-[6px] border border-paper/20 bg-ink aspect-[4/4.4]">
+                  <img
+                    src="./images/clinic/reception-pharmacy.jpg"
+                    alt="Стойка администратора и выдача ветпрепаратов в клинике Чеширский Кот на ул. Фрунзе, 15"
+                    width="886"
+                    height="1080"
+                    loading="lazy"
+                    class="clinic-photo h-full w-full object-cover object-[50%_20%]"
+                  />
+                </div>
+                <figcaption class="mt-3 text-[13px] text-paper/70">
+                  Стойка администратора и выдача назначенных препаратов
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 6: REVIEWS (EDITORIAL JOURNAL EXCERPTS, NO CAROUSEL) ==================== -->
+      <section id="reviews" class="py-16 sm:py-22 bg-paper rule-b">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+            <!-- Left column: Honest rating summary + Yandex Maps link -->
+            <div class="lg:col-span-4 flex flex-col justify-between">
+              <div>
+                <div class="text-[12px] uppercase tracking-[0.12em] text-ink-muted font-medium">
+                  Отзывы с Яндекс Карт
+                </div>
+                <div class="mt-4 flex items-baseline gap-3">
+                  <span class="font-editorial text-[56px] leading-none font-medium text-ink tabular-nums">4.9</span>
+                  <span class="text-[15px] text-ink-muted tabular-nums">из 5</span>
+                </div>
+                <p class="mt-3 text-[14.5px] leading-[1.6] text-ink-muted tabular-nums">
+                  На основе <strong class="font-medium text-ink">332 оценок</strong> и более <strong class="font-medium text-ink">156 отзывов</strong> владельцев из Липецка. Клиника отмечена наградой «Хорошее место 2026».
+                </p>
+
+                <a
+                  href="https://yandex.ru/maps/org/cheshirskiy_kot/25196381417/reviews/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-6 inline-flex items-center gap-2 rounded-[5px] rule-all bg-surface px-4 py-3 text-[14px] font-medium text-ink hover:bg-linen transition-colors duration-200"
+                >
+                  <span>Читать все 150+ отзывов на Яндекс Картах</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <!-- Real patient photo attached to a Yandex Maps review -->
+              <figure class="mt-10 pt-6 rule-t flex items-center gap-4">
+                <button
+                  type="button"
+                  data-lightbox-src="./images/clinic/patient-puppies.jpg"
+                  data-lightbox-caption="Щенки чихуахуа из отзыва клиентки Ларисы К. на Яндекс Картах — после родовспоможения в клинике."
+                  class="shrink-0 overflow-hidden rounded-[5px] rule-all h-20 w-20 cursor-pointer"
+                >
+                  <img
+                    src="./images/clinic/patient-puppies.jpg"
+                    alt="Щенки чихуахуа — пациенты клиники Чеширский Кот из отзыва на Яндекс Картах"
+                    width="828"
+                    height="905"
+                    loading="lazy"
+                    class="h-full w-full object-cover object-center"
+                  />
+                </button>
+                <figcaption class="text-[13px] leading-[1.5] text-ink-muted">
+                  Щенки чихуахуа из отзыва Ларисы К. на Яндекс Картах — здоровы после планового кесарева сечения.
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- Right column: 2x2 Editorial Excerpts (grounded in real Yandex reviews) -->
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8 reveal">
+              <article class="pt-5 rule-t flex flex-col justify-between">
+                <div>
+                  <div class="text-[12px] uppercase tracking-[0.08em] text-terracotta font-medium">
+                    Кошка, 14 лет · диагностика и операция
+                  </div>
+                  <blockquote class="mt-3 text-[15px] leading-[1.65] text-ink">
+                    «Обратились с кошкой, которая вторые сутки не ела. Сразу сдали кровь, после
+                    результатов нам позвонили и всё подробно расшифровали, затем сделали УЗИ брюшной
+                    полости. Врач честно и прямо предупредил о рисках наркоза в 14 лет, ни к чему не
+                    принуждал — решение было за нами. Операция прошла успешно, наша старушка выжила.»
+                  </blockquote>
+                </div>
+                <footer class="mt-4 text-[13px] text-ink-muted tabular-nums">
+                  Виктория · Яндекс Карты, август 2026
+                </footer>
+              </article>
+
+              <article class="pt-5 rule-t flex flex-col justify-between">
+                <div>
+                  <div class="text-[12px] uppercase tracking-[0.08em] text-terracotta font-medium">
+                    Крыса и три кошки · оба врача
+                  </div>
+                  <blockquote class="mt-3 text-[15px] leading-[1.65] text-ink">
+                    «Дмитрий Борисович принимал меня с крысой, а к Алексею Анатольевичу попадала с
+                    кошками. Сдавали анализы, ставили прививки, делали УЗИ — выдали подробный
+                    протокол. Нравится, что здесь не пытаются развести на лишнее лечение, а честно
+                    говорят о реальных шансах и последствиях.»
+                  </blockquote>
+                </div>
+                <footer class="mt-4 text-[13px] text-ink-muted tabular-nums">
+                  Елена К. · Яндекс Карты, сентябрь 2025
+                </footer>
+              </article>
+
+              <article class="pt-5 rule-t flex flex-col justify-between">
+                <div>
+                  <div class="text-[12px] uppercase tracking-[0.08em] text-terracotta font-medium">
+                    Декоративная крыса · терапия
+                  </div>
+                  <blockquote class="mt-3 text-[15px] leading-[1.65] text-ink">
+                    «Обратился со вздутием и вялостью у крысы. Доктор провёл осмотр и сразу поставил
+                    диагноз — пневмония, а вздутие оказалось связано с избытком сырого корма.
+                    Назначили уколы и таблетки. Вообще не предполагал пневмонию, но врач оказался
+                    прав — через неделю крыса поправилась.»
+                  </blockquote>
+                </div>
+                <footer class="mt-4 text-[13px] text-ink-muted tabular-nums">
+                  Игорь Золотарёв · Яндекс Карты
+                </footer>
+              </article>
+
+              <article class="pt-5 rule-t flex flex-col justify-between">
+                <div>
+                  <div class="text-[12px] uppercase tracking-[0.08em] text-terracotta font-medium">
+                    Регулярные осмотры · без лишних назначений
+                  </div>
+                  <blockquote class="mt-3 text-[15px] leading-[1.65] text-ink">
+                    «Не назначает ненужные анализы — всё только по делу. Когда я начинала
+                    переживать, что с питомцем что-то не так, а по осмотру всё было нормально,
+                    Алексей Анатольевич спокойно и прямо говорил об этом — и каждый раз оказывался
+                    прав.»
+                  </blockquote>
+                </div>
+                <footer class="mt-4 text-[13px] text-ink-muted tabular-nums">
+                  Алина Кузнецова · Яндекс Карты
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 7: CALM INLINE APPOINTMENT FORM ==================== -->
+      <section id="booking" class="py-16 sm:py-20 bg-linen rule-b">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div class="lg:col-span-5">
+              <div class="text-[12px] uppercase tracking-[0.12em] text-ink-muted font-medium">
+                Предварительная запись
+              </div>
+              <h2 class="mt-3 font-editorial text-[30px] sm:text-[36px] leading-[1.15] font-medium text-ink">
+                Записаться на удобное время
+              </h2>
+              <p class="mt-4 text-[15px] leading-[1.6] text-ink-muted">
+                Приём ведётся по записи, чтобы питомцам не приходилось долго ждать в тесном холле.
+                Оставьте заявку — администратор перезвонит в рабочие часы и подберёт ближайшее окно
+                к нужному врачу.
+              </p>
+              <div class="mt-6 pt-5 rule-t text-[14px] leading-[1.6] text-ink">
+                <strong class="font-medium">Если состояние срочное</strong> — не ждите звонка,
+                наберите клинику напрямую:
+                <a
+                  href="tel:+79158519000"
+                  class="block mt-1.5 font-editorial text-[22px] font-medium text-terracotta hover:text-terracotta-dark tabular-nums"
+                >
+                  +7 (915) 851-90-00
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <form
+                data-booking-form
+                data-booking-source="inline"
+                novalidate
+                class="rounded-[6px] bg-surface p-6 sm:p-8 rule-all"
+              >
+                <input type="hidden" name="petType" value="Кошка" />
+
+                <!-- Focusable Error Summary (ui-ux-pro-max High Severity Form Accessibility) -->
+                <div
+                  data-error-summary
+                  hidden
+                  role="alert"
+                  tabindex="-1"
+                  class="mb-5 rounded-[5px] border border-terracotta/40 bg-[#FDF7F5] px-4 py-3.5 text-[13.5px] text-terracotta"
+                >
+                  <div class="font-semibold text-ink">Проверьте заполнение формы:</div>
+                  <ul data-error-list class="mt-1.5 list-disc pl-5 space-y-1"></ul>
+                </div>
+
+                <div data-form-fields class="space-y-5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="inline-name" class="block text-[13px] font-medium text-ink mb-1.5">
+                        Ваше имя
+                      </label>
+                      <input
+                        id="inline-name"
+                        name="ownerName"
+                        type="text"
+                        autocomplete="name"
+                        placeholder="Например, Ольга"
+                        class="w-full min-h-[44px] rounded-[5px] rule-all bg-paper/50 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-muted/60 focus:border-ink focus:bg-surface transition-colors duration-200"
+                      />
+                      <p data-field-error="ownerName" hidden class="mt-1 text-[12.5px] text-terracotta"></p>
+                    </div>
+                    <div>
+                      <label for="inline-phone" class="block text-[13px] font-medium text-ink mb-1.5">
+                        Телефон для связи
+                      </label>
+                      <input
+                        id="inline-phone"
+                        name="phone"
+                        type="tel"
+                        inputmode="tel"
+                        autocomplete="tel"
+                        data-phone-mask
+                        placeholder="+7 (915) 000-00-00"
+                        class="w-full min-h-[44px] rounded-[5px] rule-all bg-paper/50 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-muted/60 focus:border-ink focus:bg-surface transition-colors duration-200 tabular-nums"
+                      />
+                      <p data-field-error="phone" hidden class="mt-1 text-[12.5px] text-terracotta"></p>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+                    <div class="sm:col-span-7">
+                      <span class="block text-[13px] font-medium text-ink mb-2">Кто ваш питомец</span>
+                      <div class="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          data-pet-chip="Кошка"
+                          aria-pressed="true"
+                          class="pet-chip min-h-[40px] rounded-[5px] rule-all px-3.5 py-2 text-[14px] font-medium text-ink hover:bg-linen transition-colors duration-200 cursor-pointer"
+                        >
+                          Кошка
+                        </button>
+                        <button
+                          type="button"
+                          data-pet-chip="Собака"
+                          aria-pressed="false"
+                          class="pet-chip min-h-[40px] rounded-[5px] rule-all px-3.5 py-2 text-[14px] font-medium text-ink hover:bg-linen transition-colors duration-200 cursor-pointer"
+                        >
+                          Собака
+                        </button>
+                        <button
+                          type="button"
+                          data-pet-chip="Грызун или птица"
+                          aria-pressed="false"
+                          class="pet-chip min-h-[40px] rounded-[5px] rule-all px-3.5 py-2 text-[14px] font-medium text-ink hover:bg-linen transition-colors duration-200 cursor-pointer"
+                        >
+                          Грызун или птица
+                        </button>
+                        <button
+                          type="button"
+                          data-pet-chip="Другое"
+                          aria-pressed="false"
+                          class="pet-chip min-h-[40px] rounded-[5px] rule-all px-3.5 py-2 text-[14px] font-medium text-ink hover:bg-linen transition-colors duration-200 cursor-pointer"
+                        >
+                          Другое
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="sm:col-span-5">
+                      <label for="inline-doctor" class="block text-[13px] font-medium text-ink mb-2">
+                        Врач <span class="font-normal text-ink-muted">(по желанию)</span>
+                      </label>
+                      <select
+                        id="inline-doctor"
+                        name="preferredDoctor"
+                        class="w-full min-h-[42px] rounded-[5px] rule-all bg-paper/50 px-3 py-2 text-[14px] text-ink focus:border-ink focus:bg-surface transition-colors duration-200"
+                      >
+                        <option value="Любой свободный врач">Любой свободный врач</option>
+                        <option value="Снытников Алексей Анатольевич">Снытников А. А.</option>
+                        <option value="Гребнев Дмитрий Борисович">Гребнев Д. Б.</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="inline-reason" class="block text-[13px] font-medium text-ink mb-1.5">
+                      Коротко о причине визита <span class="font-normal text-ink-muted">(необязательно)</span>
+                    </label>
+                    <textarea
+                      id="inline-reason"
+                      name="reason"
+                      rows="2"
+                      placeholder="Например: плановая вакцинация, сдать анализы, осмотр у Дмитрия Борисовича"
+                      class="w-full rounded-[5px] rule-all bg-paper/50 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-muted/60 focus:border-ink focus:bg-surface transition-colors duration-200 resize-y"
+                    ></textarea>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                    <button
+                      type="submit"
+                      class="min-h-[46px] inline-flex items-center justify-center rounded-[5px] bg-terracotta px-6 py-3 text-[15px] font-medium text-paper hover:bg-terracotta-dark transition-colors duration-200 cursor-pointer"
+                    >
+                      Отправить заявку
+                    </button>
+                    <span class="text-[12.5px] text-ink-muted leading-snug">
+                      Заявка сразу попадает в журнал клиники · 09:00 – 21:00
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Calm Confirmation State -->
+                <div data-form-success hidden tabindex="-1" class="py-4 space-y-4">
+                  <div class="text-[12px] uppercase tracking-[0.1em] text-forest font-semibold">
+                    Заявка сохранена в журнале клиники
+                  </div>
+                  <h3 class="font-editorial text-[24px] font-medium text-ink">
+                    Спасибо, администратор скоро перезвонит
+                  </h3>
+                  <p data-form-summary class="text-[14.5px] text-ink-muted bg-paper px-4 py-3 rounded-[5px] rule-all tabular-nums"></p>
+                  <p class="text-[14px] leading-[1.6] text-ink-muted">
+                    Если ситуация срочная или нужно уточнить окно на ближайший час, позвоните напрямую:
+                    <a href="tel:+79158519000" class="font-medium text-ink underline underline-offset-4 tabular-nums">+7 (915) 851-90-00</a>.
+                  </p>
+                  <button
+                    type="button"
+                    data-form-reset
+                    class="text-[13.5px] font-medium text-terracotta underline underline-offset-4 cursor-pointer"
+                  >
+                    Оформить ещё одну запись
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 8: CONTACTS & INTERACTIVE YANDEX MAP ==================== -->
+      <section id="contacts" class="py-16 sm:py-22 bg-surface">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <!-- Left: Address, hours, phone, VK, accessibility -->
+            <div class="lg:col-span-5 flex flex-col justify-between">
+              <div>
+                <div class="text-[12px] uppercase tracking-[0.12em] text-ink-muted font-medium">
+                  Контакты и проезд
+                </div>
+                <h2 class="mt-3 font-editorial text-[30px] sm:text-[36px] leading-[1.15] font-medium text-ink">
+                  Как нас найти в Липецке
+                </h2>
+
+                <dl class="mt-8 space-y-6">
+                  <div class="pt-4 rule-t">
+                    <dt class="text-[12px] uppercase tracking-[0.09em] text-ink-muted">Адрес</dt>
+                    <dd class="mt-1.5 text-[18px] font-medium text-ink">
+                      г. Липецк, ул. Фрунзе, 15
+                      <span class="block text-[14px] font-normal text-ink-muted mt-0.5">
+                        1 этаж, отдельный вход со стороны улицы
+                      </span>
+                    </dd>
+                  </div>
+
+                  <div class="pt-4 rule-t">
+                    <dt class="text-[12px] uppercase tracking-[0.09em] text-ink-muted">Телефон и запись</dt>
+                    <dd class="mt-1.5">
+                      <a
+                        href="tel:+79158519000"
+                        class="font-editorial text-[26px] font-medium text-ink hover:text-terracotta transition-colors duration-200 tabular-nums"
+                      >
+                        +7 (915) 851-90-00
+                      </a>
+                    </dd>
+                  </div>
+
+                  <div class="pt-4 rule-t">
+                    <dt class="text-[12px] uppercase tracking-[0.09em] text-ink-muted">График работы</dt>
+                    <dd class="mt-1.5 text-[16px] font-medium text-ink tabular-nums">
+                      Ежедневно, 09:00 – 21:00
+                    </dd>
+                  </div>
+
+                  <div class="pt-4 rule-t">
+                    <dt class="text-[12px] uppercase tracking-[0.09em] text-ink-muted">Сообщество клиники</dt>
+                    <dd class="mt-2 flex flex-wrap gap-3">
+                      <a
+                        href="https://vk.ru/cheshirskiikot48"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 rounded-[5px] rule-all px-3.5 py-2 text-[14px] font-medium text-ink hover:bg-linen transition-colors duration-200"
+                      >
+                        <span>ВКонтакте · cheshirskiikot48</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a
+                        href="https://yandex.ru/maps/?rtext=~52.600934%2C39.595465&rtt=auto"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 rounded-[5px] rule-all px-3.5 py-2 text-[14px] font-medium text-ink hover:bg-linen transition-colors duration-200"
+                      >
+                        <span>Маршрут в Яндекс Картах</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <!-- Practical accessibility & amenities notes (no emojis) -->
+              <div class="mt-8 pt-6 rule-t">
+                <div class="text-[12px] uppercase tracking-[0.09em] text-ink-muted mb-3">Условия приёма</div>
+                <ul class="flex flex-wrap gap-2 text-[13px] text-ink">
+                  <li class="rounded-[4px] bg-paper px-3 py-1.5 rule-all">Предварительная запись</li>
+                  <li class="rounded-[4px] bg-paper px-3 py-1.5 rule-all">Оплата картой</li>
+                  <li class="rounded-[4px] bg-paper px-3 py-1.5 rule-all">Безбарьерный вход на коляске</li>
+                  <li class="rounded-[4px] bg-paper px-3 py-1.5 rule-all">Парковка у здания</li>
+                  <li class="rounded-[4px] bg-paper px-3 py-1.5 rule-all">Wi-Fi в зоне ожидания</li>
+                  <li class="rounded-[4px] bg-paper px-3 py-1.5 rule-all">Можно с любыми животными</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right: Embedded Yandex Maps Widget -->
+            <div class="lg:col-span-7 flex flex-col">
+              <div class="flex-1 min-h-[380px] sm:min-h-[460px] overflow-hidden rounded-[6px] rule-all bg-linen relative">
+                <!-- Fallback card visible if Yandex iframe is slow or blocked by an adblocker -->
+                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center p-6 text-center">
+                  <div class="text-[12px] uppercase tracking-[0.11em] text-ink-muted">Интерактивная карта</div>
+                  <div class="mt-2 font-editorial text-[22px] text-ink">Липецк, ул. Фрунзе, 15</div>
+                  <p class="mt-1.5 text-[13.5px] text-ink-muted tabular-nums">52.600934, 39.595465 · 1 этаж</p>
+                  <a
+                    href="https://yandex.ru/maps/org/cheshirskiy_kot/25196381417/?ll=39.595465%2C52.600934&z=17"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-4 inline-flex items-center gap-1.5 rounded-[5px] bg-ink px-4 py-2.5 text-[13.5px] font-medium text-paper"
+                  >
+                    Открыть карту в Яндекс Картах ↗
+                  </a>
+                </div>
+                <iframe
+                  title="Ветеринарная клиника Чеширский Кот на Яндекс Картах — г. Липецк, ул. Фрунзе, 15"
+                  src="https://yandex.ru/map-widget/v1/?ll=39.595465%2C52.600934&mode=poi&poi%5Bpoint%5D=39.595465%2C52.600934&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D25196381417&z=17"
+                  class="relative z-10 h-full w-full min-h-[380px] sm:min-h-[460px] border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="mt-2.5 flex items-center justify-between text-[12.5px] text-ink-muted tabular-nums">
+                <span>Координаты: 52.600934, 39.595465</span>
+                <a
+                  href="https://yandex.ru/maps/org/cheshirskiy_kot/25196381417/?ll=39.595465%2C52.600934&z=17"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-ink underline underline-offset-4"
+                >
+                  Открыть карточку клиники на Яндекс Картах ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-paper rule-t py-10 sm:py-12">
+      <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex items-center gap-4">
+            <img
+              src="./images/cat-icon.png"
+              alt="Эмблема ветеринарной клиники Чеширский Кот"
+              width="58"
+              height="58"
+              loading="lazy"
+              class="h-[54px] w-[54px] sm:h-[58px] sm:w-[58px] rounded-[7px] object-cover border border-ink/15 shadow-[0_1px_2px_rgba(17,26,68,0.08)] shrink-0"
+            />
+            <div>
+              <div class="font-editorial text-[19px] font-medium text-ink">
+                Ветеринарная клиника «Чеширский Кот»
+              </div>
+              <div class="mt-0.5 text-[13.5px] text-ink-muted tabular-nums">
+                г. Липецк, ул. Фрунзе, 15 (1 этаж) · Ежедневно 09:00 – 21:00
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-ink-muted">
+            <a href="tel:+79158519000" class="font-medium text-ink hover:text-terracotta tabular-nums">+7 (915) 851-90-00</a>
+            <a href="https://vk.ru/cheshirskiikot48" target="_blank" rel="noopener noreferrer" class="hover:text-ink">ВКонтакте ↗</a>
+            <a href="https://yandex.ru/maps/org/cheshirskiy_kot/25196381417/" target="_blank" rel="noopener noreferrer" class="hover:text-ink">Яндекс Карты ↗</a>
+            <a href="./admin.html" class="text-[13px] text-ink-muted/80 hover:text-ink underline underline-offset-4">Журнал записей</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== MOBILE 1-TAP ACTION BAR (<768px) ==================== -->
+    <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-surface rule-t px-3 pt-2.5 safe-bottom-bar">
+      <div class="grid grid-cols-3 gap-2">
+        <a
+          href="tel:+79158519000"
+          class="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-[5px] bg-terracotta py-2.5 text-[13.5px] font-medium text-paper"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>Позвонить</span>
+        </a>
+        <a
+          href="https://yandex.ru/maps/?rtext=~52.600934%2C39.595465&rtt=auto"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-[5px] rule-all bg-paper py-2.5 text-[13.5px] font-medium text-ink"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Маршрут</span>
+        </a>
+        <button
+          type="button"
+          data-open-booking
+          class="min-h-[44px] inline-flex items-center justify-center rounded-[5px] bg-ink py-2.5 text-[13.5px] font-medium text-paper cursor-pointer"
+        >
+          Запись
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== BOOKING MODAL ==================== -->
+    <div
+      id="booking-modal"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4"
+    >
+      <div class="w-full max-w-[520px] rounded-[6px] bg-paper p-6 sm:p-7 rule-all max-h-[92vh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-4 pb-4 rule-b">
+          <div>
+            <div class="text-[11.5px] uppercase tracking-[0.11em] text-ink-muted font-medium">
+              Ветеринарная клиника «Чеширский Кот»
+            </div>
+            <h2 id="modal-title" class="mt-1 font-editorial text-[26px] font-medium text-ink leading-tight">
+              Запись на приём
+            </h2>
+          </div>
+          <button
+            type="button"
+            data-close-modal
+            aria-label="Закрыть окно записи"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-[5px] rule-all bg-surface text-ink hover:bg-linen transition-colors duration-200 cursor-pointer"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form data-booking-form data-booking-source="modal" novalidate class="mt-5">
+          <input type="hidden" name="petType" value="Кошка" />
+
+          <div
+            data-error-summary
+            hidden
+            role="alert"
+            tabindex="-1"
+            class="mb-4 rounded-[5px] border border-terracotta/40 bg-[#FDF7F5] px-4 py-3 text-[13.5px] text-terracotta"
+          >
+            <div class="font-semibold text-ink">Проверьте заполнение формы:</div>
+            <ul data-error-list class="mt-1 list-disc pl-5 space-y-1"></ul>
+          </div>
+
+          <div data-form-fields class="space-y-4">
+            <div>
+              <label for="modal-name" class="block text-[13px] font-medium text-ink mb-1.5">Ваше имя</label>
+              <input
+                id="modal-name"
+                name="ownerName"
+                type="text"
+                autocomplete="name"
+                placeholder="Как к вам обращаться"
+                class="w-full min-h-[44px] rounded-[5px] rule-all bg-surface px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-muted/60 focus:border-ink"
+              />
+              <p data-field-error="ownerName" hidden class="mt-1 text-[12.5px] text-terracotta"></p>
+            </div>
+
+            <div>
+              <label for="modal-phone" class="block text-[13px] font-medium text-ink mb-1.5">Телефон</label>
+              <input
+                id="modal-phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                data-phone-mask
+                placeholder="+7 (915) 000-00-00"
+                class="w-full min-h-[44px] rounded-[5px] rule-all bg-surface px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-muted/60 focus:border-ink tabular-nums"
+              />
+              <p data-field-error="phone" hidden class="mt-1 text-[12.5px] text-terracotta"></p>
+            </div>
+
+            <div>
+              <span class="block text-[13px] font-medium text-ink mb-2">Кто ваш питомец</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-pet-chip="Кошка" aria-pressed="true" class="pet-chip min-h-[40px] rounded-[5px] rule-all bg-surface px-3 py-1.5 text-[13.5px] font-medium text-ink cursor-pointer">Кошка</button>
+                <button type="button" data-pet-chip="Собака" aria-pressed="false" class="pet-chip min-h-[40px] rounded-[5px] rule-all bg-surface px-3 py-1.5 text-[13.5px] font-medium text-ink cursor-pointer">Собака</button>
+                <button type="button" data-pet-chip="Грызун или птица" aria-pressed="false" class="pet-chip min-h-[40px] rounded-[5px] rule-all bg-surface px-3 py-1.5 text-[13.5px] font-medium text-ink cursor-pointer">Грызун или птица</button>
+                <button type="button" data-pet-chip="Другое" aria-pressed="false" class="pet-chip min-h-[40px] rounded-[5px] rule-all bg-surface px-3 py-1.5 text-[13.5px] font-medium text-ink cursor-pointer">Другое</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="modal-doctor" class="block text-[13px] font-medium text-ink mb-1.5">
+                Врач <span class="font-normal text-ink-muted">(необязательно)</span>
+              </label>
+              <select
+                id="modal-doctor"
+                name="preferredDoctor"
+                class="w-full min-h-[44px] rounded-[5px] rule-all bg-surface px-3.5 py-2.5 text-[14.5px] text-ink focus:border-ink"
+              >
+                <option value="Любой свободный врач">Любой свободный врач</option>
+                <option value="Снытников Алексей Анатольевич">Снытников Алексей Анатольевич</option>
+                <option value="Гребнев Дмитрий Борисович">Гребнев Дмитрий Борисович</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="modal-reason" class="block text-[13px] font-medium text-ink mb-1.5">
+                Причина визита <span class="font-normal text-ink-muted">(необязательно)</span>
+              </label>
+              <textarea
+                id="modal-reason"
+                name="reason"
+                rows="2"
+                placeholder="Осмотр, вакцинация, УЗИ, анализы или конкретные симптомы"
+                class="w-full rounded-[5px] rule-all bg-surface px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-muted/60 focus:border-ink"
+              ></textarea>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <button
+                type="submit"
+                class="min-h-[46px] inline-flex items-center justify-center rounded-[5px] bg-terracotta px-5 py-3 text-[15px] font-medium text-paper hover:bg-terracotta-dark transition-colors duration-200 cursor-pointer"
+              >
+                Отправить заявку
+              </button>
+              <a href="tel:+79158519000" class="text-[13.5px] text-ink-muted hover:text-ink tabular-nums">
+                Или позвонить: <strong class="font-medium text-ink">+7 (915) 851-90-00</strong>
+              </a>
+            </div>
+          </div>
+
+          <div data-form-success hidden tabindex="-1" class="py-3 space-y-4">
+            <div class="text-[12px] uppercase tracking-[0.1em] text-forest font-semibold">
+              Заявка сохранена в журнале клиники
+            </div>
+            <p data-form-summary class="text-[14.5px] text-ink bg-surface px-4 py-3 rounded-[5px] rule-all tabular-nums"></p>
+            <p class="text-[14px] leading-[1.6] text-ink-muted">
+              Если нужно приехать в ближайшее время, пожалуйста, позвоните напрямую по номеру
+              <a href="tel:+79158519000" class="font-medium text-ink underline underline-offset-4 tabular-nums">+7 (915) 851-90-00</a>.
+            </p>
+            <div class="flex items-center gap-4">
+              <button
+                type="button"
+                data-close-modal
+                class="min-h-[42px] rounded-[5px] bg-ink px-4 py-2 text-[14px] font-medium text-paper cursor-pointer"
+              >
+                Закрыть
+              </button>
+              <button
+                type="button"
+                data-form-reset
+                class="text-[13.5px] font-medium text-terracotta underline underline-offset-4 cursor-pointer"
+              >
+                Записать ещё питомца
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== EDITORIAL PHOTO LIGHTBOX ==================== -->
+    <div
+      id="photo-lightbox"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="Просмотр фотографии клиники"
+      class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-ink-deep/92 p-4 sm:p-8"
+    >
+      <div class="w-full max-w-[960px] flex items-center justify-between text-paper/80 text-[13px] mb-3">
+        <span id="lightbox-counter" class="tabular-nums">1 / 8</span>
+        <button
+          type="button"
+          data-lightbox-close
+          aria-label="Закрыть просмотр"
+          class="inline-flex items-center gap-1.5 rounded-[5px] border border-paper/25 px-3 py-1.5 text-paper hover:bg-paper/10 transition-colors duration-200 cursor-pointer"
+        >
+          <span>Закрыть</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="relative w-full max-w-[960px] flex items-center justify-center">
+        <button
+          type="button"
+          data-lightbox-prev
+          aria-label="Предыдущее фото"
+          class="hidden sm:inline-flex mr-3 h-10 w-10 shrink-0 items-center justify-center rounded-[5px] border border-paper/25 text-paper hover:bg-paper/10 cursor-pointer"
+        >
+          ←
+        </button>
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="max-h-[75vh] max-w-full rounded-[5px] object-contain border border-paper/15"
+        />
+        <button
+          type="button"
+          data-lightbox-next
+          aria-label="Следующее фото"
+          class="hidden sm:inline-flex ml-3 h-10 w-10 shrink-0 items-center justify-center rounded-[5px] border border-paper/25 text-paper hover:bg-paper/10 cursor-pointer"
+        >
+          →
+        </button>
+      </div>
+
+      <p id="lightbox-caption" class="mt-4 max-w-[680px] text-center text-[14px] leading-relaxed text-paper/85"></p>
+    </div>
+
+  </body>
+</html>
