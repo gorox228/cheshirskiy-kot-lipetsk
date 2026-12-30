@@ -1,4 +1,5 @@
 import './style.css'
+import { supabase } from './supabase.js'
 
 // 1. Live clinic open/closed indicator based on Lipetsk time (UTC+3)
 function updateClinicStatus() {
@@ -17,12 +18,12 @@ function updateClinicStatus() {
     if (isOpen) {
       if (dot) {
         dot.classList.remove('bg-[#9A9AA4]')
-        dot.classList.add('bg-[#2E7D52]')
+        dot.classList.add('bg-forest')
       }
       if (label) label.textContent = 'Сегодня до 21:00'
     } else {
       if (dot) {
-        dot.classList.remove('bg-[#2E7D52]')
+        dot.classList.remove('bg-forest')
         dot.classList.add('bg-[#9A9AA4]')
       }
       if (label) label.textContent = 'Откроемся в 09:00'
@@ -60,7 +61,6 @@ function initServiceTabs() {
     })
   })
 
-  // Quick-jump links (e.g. exotic animals highlight button)
   document.querySelectorAll('[data-jump-service]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const key = trigger.getAttribute('data-jump-service')
@@ -99,16 +99,63 @@ function initPhoneMasks() {
   })
 }
 
-// 4. Booking forms (both inline section and modal)
+// 4. Booking forms wired to live Supabase PostgreSQL (`public.appointments`)
+// Implements ui-ux-pro-max rules: focusable error summary + inline field errors + preserved input on error + disabled submitting state
 function initBookingForms() {
   document.querySelectorAll('[data-booking-form]').forEach((form) => {
+    const source = form.getAttribute('data-booking-source') || 'website'
     const chips = form.querySelectorAll('[data-pet-chip]')
     const hiddenPet = form.querySelector('input[name="petType"]')
-    const errorEl = form.querySelector('[data-form-error]')
+    const errorSummary = form.querySelector('[data-error-summary]')
+    const errorList = form.querySelector('[data-error-list]')
     const successEl = form.querySelector('[data-form-success]')
     const fieldsWrap = form.querySelector('[data-form-fields]')
     const resetBtn = form.querySelector('[data-form-reset]')
     const summaryEl = form.querySelector('[data-form-summary]')
+    const submitBtn = form.querySelector('button[type="submit"]')
+    const defaultBtnText = submitBtn ? submitBtn.textContent.trim() : 'Отправить заявку'
+
+    const nameInput = form.querySelector('input[name="ownerName"]')
+    const phoneInput = form.querySelector('input[name="phone"]')
+    const doctorSelect = form.querySelector('select[name="preferredDoctor"]')
+    const reasonInput = form.querySelector('textarea[name="reason"]')
+
+    const nameError = form.querySelector('[data-field-error="ownerName"]')
+    const phoneError = form.querySelector('[data-field-error="phone"]')
+
+    function clearErrors() {
+      if (errorSummary) errorSummary.hidden = true
+      if (errorList) errorList.innerHTML = ''
+      ;[
+        [nameInput, nameError],
+        [phoneInput, phoneError],
+      ].forEach(([inp, err]) => {
+        if (inp) {
+          inp.classList.remove('field-invalid')
+          inp.removeAttribute('aria-invalid')
+        }
+        if (err) {
+          err.textContent = ''
+          err.hidden = true
+        }
+      })
+    }
+
+    // Clear individual field error as user corrects it
+    nameInput?.addEventListener('input', () => {
+      if (nameInput.value.trim().length >= 2) {
+        nameInput.classList.remove('field-invalid')
+        nameInput.removeAttribute('aria-invalid')
+        if (nameError) nameError.hidden = true
+      }
+    })
+    phoneInput?.addEventListener('input', () => {
+      if (phoneInput.value.replace(/\D/g, '').length >= 11) {
+        phoneInput.classList.remove('field-invalid')
+        phoneInput.removeAttribute('aria-invalid')
+        if (phoneError) phoneError.hidden = true
+      }
+    })
 
     chips.forEach((chip) => {
       chip.addEventListener('click', () => {
@@ -118,47 +165,108 @@ function initBookingForms() {
       })
     })
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault()
-      const nameInput = form.querySelector('input[name="ownerName"]')
-      const phoneInput = form.querySelector('input[name="phone"]')
-      const reasonInput = form.querySelector('textarea[name="reason"]')
+      clearErrors()
 
       const name = (nameInput?.value || '').trim()
       const phone = (phoneInput?.value || '').trim()
       const digits = phone.replace(/\D/g, '')
       const petType = hiddenPet?.value || 'Кошка'
+      const preferredDoctor = doctorSelect?.value || 'Любой свободный врач'
       const reason = (reasonInput?.value || '').trim()
 
+      const problems = []
       if (name.length < 2) {
-        if (errorEl) {
-          errorEl.textContent = 'Укажите, пожалуйста, ваше имя.'
-          errorEl.hidden = false
+        const msg = 'Укажите ваше имя (минимум 2 буквы)'
+        problems.push({ id: nameInput?.id, msg })
+        nameInput?.classList.add('field-invalid')
+        nameInput?.setAttribute('aria-invalid', 'true')
+        if (nameError) {
+          nameError.textContent = msg
+          nameError.hidden = false
         }
-        nameInput?.focus()
-        return
       }
       if (digits.length < 11) {
-        if (errorEl) {
-          errorEl.textContent = 'Проверьте номер телефона — нужно 10 цифр после +7.'
-          errorEl.hidden = false
+        const msg = 'Введите корректный номер телефона (+7 и 10 цифр)'
+        problems.push({ id: phoneInput?.id, msg })
+        phoneInput?.classList.add('field-invalid')
+        phoneInput?.setAttribute('aria-invalid', 'true')
+        if (phoneError) {
+          phoneError.textContent = msg
+          phoneError.hidden = false
         }
-        phoneInput?.focus()
+      }
+
+      if (problems.length > 0) {
+        if (errorSummary && errorList) {
+          errorList.innerHTML = problems
+            .map(
+              (p) =>
+                `<li><a href="#${p.id}" class="underline underline-offset-2 hover:text-ink">${p.msg}</a></li>`
+            )
+            .join('')
+          errorSummary.hidden = false
+          errorSummary.focus()
+        }
         return
       }
 
-      if (errorEl) errorEl.hidden = true
-      if (summaryEl) {
-        const reasonPart = reason ? ` · ${reason}` : ''
-        summaryEl.textContent = `${name}, ${phone} · ${petType}${reasonPart}`
+      // Real Supabase PostgreSQL insert (preserves user input on error)
+      if (submitBtn) {
+        submitBtn.disabled = true
+        submitBtn.classList.add('opacity-70', 'cursor-wait')
+        submitBtn.textContent = 'Сохраняем заявку…'
       }
-      if (fieldsWrap) fieldsWrap.hidden = true
-      if (successEl) successEl.hidden = false
+
+      try {
+        const { error } = await supabase.from('appointments').insert({
+          owner_name: name,
+          phone,
+          pet_type: petType,
+          preferred_doctor: preferredDoctor,
+          reason: reason || null,
+          status: 'new',
+          admin_note: null,
+          source,
+        })
+
+        if (error) throw error
+
+        if (summaryEl) {
+          const docPart =
+            preferredDoctor && preferredDoctor !== 'Любой свободный врач'
+              ? ` · ${preferredDoctor}`
+              : ''
+          const reasonPart = reason ? ` · ${reason}` : ''
+          summaryEl.textContent = `${name}, ${phone} · ${petType}${docPart}${reasonPart}`
+        }
+        if (fieldsWrap) fieldsWrap.hidden = true
+        if (successEl) {
+          successEl.hidden = false
+          successEl.focus?.()
+        }
+      } catch (err) {
+        console.error('Supabase appointment insert error:', err)
+        if (errorSummary && errorList) {
+          errorList.innerHTML =
+            '<li>Не удалось отправить заявку из-за сбоя связи. Ваши данные сохранены в полях — попробуйте ещё раз или позвоните: <a href="tel:+79158519000" class="underline font-medium tabular-nums">+7 (915) 851-90-00</a>.</li>'
+          errorSummary.hidden = false
+          errorSummary.focus()
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false
+          submitBtn.classList.remove('opacity-70', 'cursor-wait')
+          submitBtn.textContent = defaultBtnText
+        }
+      }
     })
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         form.reset()
+        clearErrors()
         chips.forEach((c, idx) => c.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false'))
         if (hiddenPet) hiddenPet.value = 'Кошка'
         if (fieldsWrap) fieldsWrap.hidden = false
@@ -174,14 +282,25 @@ function initBookingModal() {
   if (!modal) return
   let lastTrigger = null
 
-  function openModal(trigger, preselectPet) {
+  function openModal(trigger, preselectPet, preselectDoctor) {
     lastTrigger = trigger || document.activeElement
     modal.hidden = false
     document.body.classList.add('modal-open')
 
+    // Ensure form is visible if previously submitted
+    const fieldsWrap = modal.querySelector('[data-form-fields]')
+    const successEl = modal.querySelector('[data-form-success]')
+    if (fieldsWrap && successEl && !successEl.hidden) {
+      modal.querySelector('[data-form-reset]')?.click()
+    }
+
     if (preselectPet) {
       const chip = modal.querySelector(`[data-pet-chip="${preselectPet}"]`)
       if (chip) chip.click()
+    }
+    if (preselectDoctor) {
+      const select = modal.querySelector('select[name="preferredDoctor"]')
+      if (select) select.value = preselectDoctor
     }
     const firstInput = modal.querySelector('input[name="ownerName"]')
     requestAnimationFrame(() => firstInput?.focus())
@@ -197,7 +316,11 @@ function initBookingModal() {
 
   document.querySelectorAll('[data-open-booking]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      openModal(btn, btn.getAttribute('data-preselect-pet'))
+      openModal(
+        btn,
+        btn.getAttribute('data-preselect-pet'),
+        btn.getAttribute('data-preselect-doctor')
+      )
     })
   })
 

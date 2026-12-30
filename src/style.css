@@ -4,7 +4,7 @@
   --font-serif: "Literata", Georgia, "Times New Roman", serif;
   --font-sans: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Brand-harmonized editorial palette rooted in the clinic's cobalt emblem & warm archival paper */
+  /* Brand-harmonized editorial tokens rooted in the clinic's cobalt emblem & warm archival paper */
   --color-paper: #F6F4EE;
   --color-linen: #ECE8DF;
   --color-surface: #FFFFFF;
@@ -13,12 +13,14 @@
   --color-ink-muted: #4C5368;
   --color-terracotta: #B35535;
   --color-terracotta-dark: #974428;
+  --color-forest: #246844;
   --color-rule: rgba(17, 26, 68, 0.13);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 92px; /* ui-ux-pro-max: sticky header Focus Not Obscured clearance */
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -40,6 +42,7 @@
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
+  select:focus-visible,
   textarea:focus-visible {
     outline: 2px solid var(--color-terracotta);
     outline-offset: 2px;
@@ -54,12 +57,13 @@
   font-family: var(--font-serif);
   font-optical-sizing: auto;
   letter-spacing: -0.02em;
+  text-wrap: balance; /* ui-ux-pro-max: balanced multi-line editorial headings */
 }
 
 /* Subtle exposure & color harmonization for documentary clinic photographs */
 .clinic-photo {
   filter: contrast(1.02) saturate(0.96);
-  transition: transform 300ms ease-out, filter 250ms ease-out;
+  transition: transform 280ms ease-out, filter 240ms ease-out;
 }
 
 .photo-frame:hover .clinic-photo {
@@ -69,8 +73,8 @@
 /* Delicate reveal animation — no bounce, no parallax */
 .reveal {
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 280ms ease-out, transform 280ms ease-out;
+  transform: translateY(8px);
+  transition: opacity 260ms ease-out, transform 260ms ease-out;
 }
 
 .reveal.is-visible {
@@ -89,7 +93,7 @@
   }
 }
 
-/* Editorial hairline borders */
+/* Editorial hairline rules */
 .rule-t {
   border-top: 1px solid var(--color-rule);
 }
@@ -113,6 +117,17 @@
   background-color: var(--color-ink);
   color: var(--color-paper);
   border-color: var(--color-ink);
+}
+
+/* Validation state for form fields */
+.field-invalid {
+  border-color: var(--color-terracotta) !important;
+  background-color: #FDF7F5 !important;
+}
+
+/* Mobile sticky CTA bar safe-area clearance (ui-ux-pro-max) */
+.safe-bottom-bar {
+  padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
 }
 
 /* Prevent body scroll when modal or lightbox is open */
