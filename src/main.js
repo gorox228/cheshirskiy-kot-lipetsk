@@ -282,7 +282,7 @@ function initBookingModal() {
   if (!modal) return
   let lastTrigger = null
 
-  function openModal(trigger, preselectPet, preselectDoctor) {
+  function openModal(trigger, preselectPet, preselectDoctor, preselectReason) {
     lastTrigger = trigger || document.activeElement
     modal.hidden = false
     document.body.classList.add('modal-open')
@@ -298,10 +298,15 @@ function initBookingModal() {
       const chip = modal.querySelector(`[data-pet-chip="${preselectPet}"]`)
       if (chip) chip.click()
     }
-    if (preselectDoctor) {
-      const select = modal.querySelector('select[name="preferredDoctor"]')
-      if (select) select.value = preselectDoctor
+    const select = modal.querySelector('select[name="preferredDoctor"]')
+    if (select) {
+      select.value = preselectDoctor || 'Любой свободный врач'
     }
+    const reasonField = modal.querySelector('textarea[name="reason"]')
+    if (reasonField) {
+      reasonField.value = preselectReason || ''
+    }
+
     const firstInput = modal.querySelector('input[name="ownerName"]')
     requestAnimationFrame(() => firstInput?.focus())
   }
@@ -319,7 +324,8 @@ function initBookingModal() {
       openModal(
         btn,
         btn.getAttribute('data-preselect-pet'),
-        btn.getAttribute('data-preselect-doctor')
+        btn.getAttribute('data-preselect-doctor'),
+        btn.getAttribute('data-preselect-reason')
       )
     })
   })
